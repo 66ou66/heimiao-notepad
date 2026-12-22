@@ -48,14 +48,14 @@
 set ANDROID_HOME=P:\02_开发工具\Android模拟器\sdk
 set JAVA_HOME=C:\Program Files\Java\jdk-24
 python build_apk.py
-# 产物：dist/shijian-notepad-android-v3.0.apk
+# 产物：dist/shijian-notepad-android-v3.1.apk
 ```
 
 脚本流程：`aapt2 compile/link` 资源与 Manifest → `javac --release 11` → `d8` 生成 dex → 合并进 APK → `zipalign` → `apksigner` 自签（首次自动生成 `build/debug.keystore`，alias `shijian`）。
 
 脚本里所有命令都以相对路径 + `cwd=项目根目录` 运行：Windows 下 aapt2 解析不了含中文的绝对路径（会报“系统找不到指定的文件”）。
 
-图标由 `tools/make_icons.py` 生成（黑底白字「简」，需要 Pillow 和系统字体 `msyhbd.ttc`）。
+图标由 `tools/make_icons.py` 生成（白底黑字「简」，黄金分割比例：字高 0.618、圆角 0.236、自适应前景 0.382；需要 Pillow 和系统字体 `msyhbd.ttc`）。
 
 ## 目录结构
 
@@ -71,7 +71,7 @@ python build_apk.py
 │   └── NoteRow.java
 ├── res/
 │   ├── drawable/               # 图标（Vector Drawable）
-│   ├── mipmap-*/               # 应用图标（黑底白字「简」）
+│   ├── mipmap-*/               # 应用图标（白底黑字「简」，黄金分割排版）
 │   └── values/                 # strings / styles（黑白主题）
 ├── tools/make_icons.py         # 生成图标 PNG
 └── docs/screenshots/           # 截图

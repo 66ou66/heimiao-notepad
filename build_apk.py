@@ -42,7 +42,7 @@ UNALIGNED = "build/unaligned.apk"
 ALIGNED = "build/aligned.apk"
 KEYSTORE = "build/debug.keystore"
 SIGNED = "build/app-signed.apk"
-FINAL = os.path.join(DIST, "shijian-notepad-android-v3.0.apk")
+FINAL = os.path.join(DIST, "shijian-notepad-android-v3.1.apk")
 
 
 def run(cmd):
