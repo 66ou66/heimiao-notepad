@@ -38,7 +38,7 @@
 
 ## 下载
 
-到 [Releases](../../releases) 页下载最新的 `shijian-notepad-android-v*.apk`，传到手机点开安装（首次需允许「安装未知应用」）。
+到 [Releases](../../releases) 页下载最新的 `heimiao-notepad-android-v*.apk`，传到手机点开安装（首次需允许「安装未知应用」）。
 
 ## 构建
 
@@ -48,10 +48,10 @@
 set ANDROID_HOME=P:\02_开发工具\Android模拟器\sdk
 set JAVA_HOME=C:\Program Files\Java\jdk-24
 python build_apk.py
-# 产物：dist/shijian-notepad-android-v3.2.apk
+# 产物：dist/heimiao-notepad-android-v3.2.apk
 ```
 
-脚本流程：`aapt2 compile/link` 资源与 Manifest → `javac --release 11` → `d8` 生成 dex → 合并进 APK → `zipalign` → `apksigner` 自签（首次自动生成 `build/debug.keystore`，alias `shijian`）。
+脚本流程：`aapt2 compile/link` 资源与 Manifest → `javac --release 11` → `d8` 生成 dex → 合并进 APK → `zipalign` → `apksigner` 自签（首次自动生成 `build/debug.keystore`，alias `heimiao`）。
 
 脚本里所有命令都以相对路径 + `cwd=项目根目录` 运行：Windows 下 aapt2 解析不了含中文的绝对路径（会报“系统找不到指定的文件”）。
 
@@ -61,9 +61,9 @@ python build_apk.py
 
 ```
 黑喵便签/
-├── AndroidManifest.xml         # 包名 com.ou66.shijian，minSdk 23，targetSdk 34
+├── AndroidManifest.xml         # 包名 com.ou66.heimiao，minSdk 23，targetSdk 34
 ├── build_apk.py                # 不用 Gradle 的手工构建脚本
-├── src/com/ou66/shijian/
+├── src/com/ou66/heimiao/
 │   ├── MainActivity.java       # 笔记列表（分类/搜索/排序/眼睛开关/悬浮+）
 │   ├── EditActivity.java       # 编辑页（撤销重做/行末时间戳/实时保存/草稿/顶栏切换）
 │   ├── LineTimeEditText.java   # 在 EditText 上叠加每行灰色时间戳

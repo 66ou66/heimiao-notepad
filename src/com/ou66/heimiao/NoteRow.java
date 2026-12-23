@@ -1,4 +1,4 @@
-package com.ou66.shijian;
+package com.ou66.heimiao;
 
 /** 列表展示用的一行数据：索引 + 原条目 + 拆分出的标题/正文。 */
 final class NoteRow {

@@ -42,7 +42,7 @@ UNALIGNED = "build/unaligned.apk"
 ALIGNED = "build/aligned.apk"
 KEYSTORE = "build/debug.keystore"
 SIGNED = "build/app-signed.apk"
-FINAL = os.path.join(DIST, "shijian-notepad-android-v3.2.apk")
+FINAL = os.path.join(DIST, "heimiao-notepad-android-v3.2.apk")
 
 
 def run(cmd):
@@ -77,12 +77,12 @@ run([
     "--auto-add-overlay",
 ])
 # 3. 编译 Java
-src_dir = os.path.join(ROOT, "src", "com", "ou66", "shijian")
+src_dir = os.path.join(ROOT, "src", "com", "ou66", "heimiao")
 java_files = sorted(
-    os.path.join("src", "com", "ou66", "shijian", name)
+    os.path.join("src", "com", "ou66", "heimiao", name)
     for name in os.listdir(src_dir)
     if name.endswith(".java")
-) + [os.path.join(GEN, "com", "ou66", "shijian", "R.java")]
+) + [os.path.join(GEN, "com", "ou66", "heimiao", "R.java")]
 run([JAVAC, "--release", "11", "-encoding", "UTF-8", "-classpath", PLATFORM, "-d", CLASSES] + java_files)
 # 4. 打成 jar，交给 d8 转 dex
 run([JAR, "cf", CLASSES_JAR, "-C", CLASSES, "."])
@@ -112,16 +112,16 @@ run([ZIPALIGN, "-f", "4", UNALIGNED, ALIGNED])
 if not os.path.exists(os.path.join(ROOT, KEYSTORE)):
     run([
         KEYTOOL, "-genkeypair", "-keystore", KEYSTORE,
-        "-alias", "shijian", "-storepass", "shijian123", "-keypass", "shijian123",
+        "-alias", "heimiao", "-storepass", "heimiao123", "-keypass", "heimiao123",
         "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
-        "-dname", "CN=Shijian Notepad, OU=Personal, O=Shijian, C=CN",
+        "-dname", "CN=Heimiao Notepad, OU=Personal, O=Heimiao, C=CN",
     ])
 # 8. 签名
 run([
     JAVA, "-jar", APKSIGNER_JAR, "sign",
     "--ks", KEYSTORE,
-    "--ks-pass", "pass:shijian123",
-    "--key-pass", "pass:shijian123",
+    "--ks-pass", "pass:heimiao123",
+    "--key-pass", "pass:heimiao123",
     "--out", SIGNED,
     ALIGNED,
 ])

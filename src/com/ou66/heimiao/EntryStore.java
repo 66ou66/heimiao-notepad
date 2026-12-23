@@ -1,4 +1,4 @@
-package com.ou66.shijian;
+package com.ou66.heimiao;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -26,7 +26,7 @@ public final class EntryStore {
     public static final String DATE_PATTERN = "yyyy-MM-dd";
 
     /** 设置项（SharedPreferences）：列表行末是否显示时间。 */
-    public static final String PREFS_NAME = "shijian_settings";
+    public static final String PREFS_NAME = "heimiao_settings";
     public static final String KEY_SHOW_TIME = "show_list_time";
 
     public static final class Entry {
