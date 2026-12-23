@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""时简便签（Android）手工构建脚本：aapt2 + javac + d8 + zipalign + apksigner。
+"""黑喵便签（Android）手工构建脚本：aapt2 + javac + d8 + zipalign + apksigner。
 
 用法：
     set ANDROID_HOME=P:\\02_开发工具\\Android模拟器\\sdk
@@ -42,7 +42,7 @@ UNALIGNED = "build/unaligned.apk"
 ALIGNED = "build/aligned.apk"
 KEYSTORE = "build/debug.keystore"
 SIGNED = "build/app-signed.apk"
-FINAL = os.path.join(DIST, "shijian-notepad-android-v3.1.apk")
+FINAL = os.path.join(DIST, "shijian-notepad-android-v3.2.apk")
 
 
 def run(cmd):

@@ -1,4 +1,4 @@
-# 时简便签（Shijian Notepad）
+# 黑喵便签
 
 极简黑白灰的 Android 便签：**写完一行按回车，行末右下角自动盖时间**；笔记列表 + 纯文本多行编辑，纯本地、不联网、不申请任何权限。
 
@@ -48,19 +48,19 @@
 set ANDROID_HOME=P:\02_开发工具\Android模拟器\sdk
 set JAVA_HOME=C:\Program Files\Java\jdk-24
 python build_apk.py
-# 产物：dist/shijian-notepad-android-v3.1.apk
+# 产物：dist/shijian-notepad-android-v3.2.apk
 ```
 
 脚本流程：`aapt2 compile/link` 资源与 Manifest → `javac --release 11` → `d8` 生成 dex → 合并进 APK → `zipalign` → `apksigner` 自签（首次自动生成 `build/debug.keystore`，alias `shijian`）。
 
 脚本里所有命令都以相对路径 + `cwd=项目根目录` 运行：Windows 下 aapt2 解析不了含中文的绝对路径（会报“系统找不到指定的文件”）。
 
-图标由 `tools/make_icons.py` 生成（白底黑字「简」，黄金分割比例：字高 0.618、圆角 0.236、自适应前景 0.382；需要 Pillow 和系统字体 `msyhbd.ttc`）。
+图标来自 `tools/icon_src.png`（黑猫像素风，白底），由 `tools/make_icons.py` 缩放生成各密度图标和自适应前景（需要 Pillow）。
 
 ## 目录结构
 
 ```
-时简便签/
+黑喵便签/
 ├── AndroidManifest.xml         # 包名 com.ou66.shijian，minSdk 23，targetSdk 34
 ├── build_apk.py                # 不用 Gradle 的手工构建脚本
 ├── src/com/ou66/shijian/
@@ -71,9 +71,9 @@ python build_apk.py
 │   └── NoteRow.java
 ├── res/
 │   ├── drawable/               # 图标（Vector Drawable）
-│   ├── mipmap-*/               # 应用图标（白底黑字「简」，黄金分割排版）
+│   ├── mipmap-*/               # 应用图标（黑猫像素风）
 │   └── values/                 # strings / styles（黑白主题）
-├── tools/make_icons.py         # 生成图标 PNG
+├── tools/make_icons.py         # 由 tools/icon_src.png 生成各密度图标 PNG
 └── docs/screenshots/           # 截图
 ```
 
